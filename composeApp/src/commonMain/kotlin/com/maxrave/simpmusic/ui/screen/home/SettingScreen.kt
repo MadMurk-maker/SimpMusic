@@ -19,6 +19,8 @@
 
 package com.maxrave.simpmusic.ui.screen.home
 
+import com.maxrave.simpmusic.ui.component.CustomModSettingsSection
+
 import com.maxrave.simpmusic.ui.tips.FeatureTip
 import simpmusic.composeapp.generated.resources.android_auto_summary_none
 import simpmusic.composeapp.generated.resources.android_auto
@@ -1289,6 +1291,7 @@ fun SettingScreen(
                                 )
                             },
                         )
+                        CustomModSettingsSection()
                         val colorSourceLabels =
                             buildList {
                                 add(DataStoreManager.THEME_COLOR_DEFAULT to stringResource(Res.string.theme_color_default))
