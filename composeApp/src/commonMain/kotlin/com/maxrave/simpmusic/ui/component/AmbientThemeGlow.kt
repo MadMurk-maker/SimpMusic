@@ -50,9 +50,10 @@ fun AmbientThemeGlow(
             isLightTheme && tint != null -> lerp(tint, Color.White, 0.85f)
             isLightTheme -> pageBackground
             tint != null -> tint.rgbFactor(0.75f)
-            else -> Color(0xFF4A148C)
+            else -> CustomModPrefs.gradientTopColor
         }
-    val effectiveBottom = if (isLightTheme) pageBackground else Color.Black
+    val effectiveBottom = if (isLightTheme) pageBackground else CustomModPrefs.gradientBottomColor
+    val glowHeight = CustomModPrefs.gradientHeightDp.dp
 
     val glow by animateColorAsState(
         targetValue = targetGlow,
@@ -62,13 +63,13 @@ fun AmbientThemeGlow(
     Box(
         modifier
             .fillMaxWidth()
-            .height(AmbientGlowHeight)
+            .height(glowHeight)
             .angledGradientBackground(listOf(glow, effectiveBottom), 25f),
     ) {
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(180.dp)
+                .height(glowHeight / 2)
                 .align(Alignment.BottomCenter)
                 .background(artworkScrimBrush(effectiveBottom)),
         )
